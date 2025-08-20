@@ -1,0 +1,16 @@
+Errores encontrados:
+
+- flask_migrate no estaba en el requirements.txt así que hay que hacer “pip install flask-migrate”
+- En la línea 14 en app.py aparece “SQLalchemy(app)” , así que lo cambie por “db = SQLAlchemy(app)” , la “a” es en mayúscula.
+- En la línea 11 en app.py lo modifique para que pueda ingresar desde mi computadora, cambiando el usuario y el host y coloque lo siguiente: “app.config['SQLALCHEMY_DATABASE_URI'] = "mysql+pymysql://root:@localhost/la_base"”
+- En la linea 26 en app.py la ruta /users solo acepta GET aunque el formulario hace POST, asi que lo modifique y coloque: @app.route('/users', methods=['GET', 'POST']) . Agregando para que el método POST también se acepte.
+- En la línea 31 en app.py , para el nuevo usuario recibe User desde la base de datos, pero no coincide con el ‘nombre’ indicado en la línea 29, así que en la línea 29 lo cambie por username.
+- Falta importar el modelo de User, así que en la línea 17 coloque lo siguiente: from models import User.
+- En la línea 20 en app.py, / renderizaba “index.html” un template que no existe, así que lo cambie por lo siguiente: return render_template('inicio.html') . Lo cambié por el inicio.html que sí existe.
+- En la linea 34 en app.py retorna una lista vacía como users, entonces lo cambie por lo siguiente: return render_template('users.html', users=usuarios) para que si devuelva la lista de los usuarios.
+- Agregue .strip() en email y username en app.py en la parte de /users para evitar espacios en blanco.
+- En /users agregue un db.session.commit() para poder guardar en la base de datos, sin el commit no se guarda nada.
+- En users.html se extiende desde base.html pero el bloque body esta como block content. Cambie block content por block body.
+- En about.html se extiende desde un html que no existe, “base_template.html”, asi que lo cambie por extends base.html
+- En base.html en la linea 16, en el boton que dice “Inicio” te lleva a /index lo que no existe, asi que lo cambie para que te lleve a / .
+- En users.html en la línea 31 y 32 agregue: users.username y users.email . Para que muestre el nombre del usuario y el correo.
